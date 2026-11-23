@@ -6,7 +6,7 @@ Class {
 
 { #category : #accessing }
 LanguageLinkAsyncMessage class >> type [
-	^ #ASYNC
+	^ 'ASYNC'
 ]
 
 { #category : #testing }

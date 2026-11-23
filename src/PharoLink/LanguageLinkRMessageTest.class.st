@@ -6,20 +6,20 @@ Class {
 
 { #category : #tests }
 LanguageLinkRMessageTest >> stubDict [
-	^ {#type -> #RSTUB .
-		#ivar1 -> #foo .
-		#ivar2f -> 3 .
-		#ivar2r -> #(#bar) .
-		#__sync -> 'ab45d3'
+	^ {'type' -> 'RSTUB' .
+		'ivar1' -> #foo .
+		'ivar2f' -> 3 .
+		'ivar2r' -> #(#bar) .
+		'__sync' -> 'ab45d3'
 		} asDictionary
 ]
 
 { #category : #tests }
 LanguageLinkRMessageTest >> testDecodeRMessage [
 	| msg |
-	msg := LanguageLinkRMessage decodeFrom: { #type -> #RMSG } asDictionary.
+	msg := LanguageLinkRMessage decodeFrom: { 'type' -> 'RMSG' } asDictionary.
 	self assert: msg class equals: LanguageLinkRMessage.
-	self assert: msg type equals: #RMSG
+	self assert: msg type equals: 'RMSG'
 ]
 
 { #category : #tests }
@@ -34,10 +34,10 @@ LanguageLinkRMessageTest >> testDecodeRStubMessage [
 { #category : #tests }
 LanguageLinkRMessageTest >> testEncodeRAnswer [
 	| msg ans |
-	msg := LanguageLinkRSyncMessage decodeFrom: { #type -> #RSYNC . #__sync -> 'abcde1234' } asDictionary.
+	msg := LanguageLinkRSyncMessage decodeFrom: { 'type' -> 'RSYNC' . '__sync' -> 'abcde1234' } asDictionary.
 	ans := msg createAnswer.
 	self assert: ans syncId equals: 'abcde1234'.
-	self assert: ans encode equals: { #type -> #RSYNC . #__sync -> 'abcde1234' } asDictionary
+	self assert: ans encode equals: { 'type' -> 'RSYNC' . '__sync' -> 'abcde1234' } asDictionary
 ]
 
 { #category : #tests }

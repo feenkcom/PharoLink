@@ -35,7 +35,7 @@ PharoLinkRequestSignal >> printOneLineContentsOn: stream [
 	
 	stream
 		<< 'Request: ';
-		<< (request at: #type)
+		<< (request at: 'type')
 ]
 
 { #category : #accessing }

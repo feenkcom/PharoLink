@@ -68,7 +68,7 @@ LanguageLinkHttpMessageBrokerTest >> sendMessageToBroker: dict [
 LanguageLinkHttpMessageBrokerTest >> sendMessageToBroker: dict answerBlock: aBlock [
 	| ans |
 	ans := ZnEasy 
-				post: self brokerUri , '/' , (dict at: #type)
+				post: self brokerUri , '/' , (dict at: 'type')
 				data: (ZnEntity json: (NeoJSONWriter toString: dict)).
 	ans status = 200 ifFalse: [ LanguageLinkCommunicationError signal: ans status asString ].
 	aBlock value: (self decodeAnswer: ans contents)

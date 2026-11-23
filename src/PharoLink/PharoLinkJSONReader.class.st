@@ -21,18 +21,18 @@ PharoLinkJSONReader >> parseMap [
 	| map |
 
 	map := super parseMap.
-	(map size = 2 and: [ map includesKey: #'__class__' ]) ifFalse:
+	(map size = 2 and: [ map includesKey: '__class__' ]) ifFalse:
 		[ ^ map ].
  
 	map 
-		at: #'__registryid__'
+		at: '__registryid__'
 		ifPresent: [ :id | ^ registry resolve: id ].
 
 	map
-		at: #'__serialized__'
+		at: '__serialized__'
 		ifPresent: [ :string | | anObject |
 			anObject := LeJsonV4 uniqueInstance deserialize: string readStream.
-			self assert: anObject class name = (map at: #'__class__').
+			self assert: anObject class name sameContentAs: (map at: '__class__').
 			^ anObject ].
 
 	self error: 'Unknown object representation'.

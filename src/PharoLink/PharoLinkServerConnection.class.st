@@ -51,14 +51,14 @@ PharoLinkServerConnection >> handlEnqueue: aDictionary [
 	| command bindings |
 
 	bindings := Dictionary new.
-	(aDictionary at: #bindings) keysAndValuesDo: [ :key :value |
+	(aDictionary at: 'bindings') keysAndValuesDo: [ :key :value |
 		bindings
 			at: key asSymbol
 			put: (self deserialize: value) ].
 	command := PharoLinkEvalCommand
-		           source: (aDictionary at: #statements)
+		           source: (aDictionary at: 'statements')
 		           bindings: bindings
-		           id: (aDictionary at: #commandId).
+		           id: (aDictionary at: 'commandId').
 	command connection: self.
 	processes add: ([ 
 		 PharoLinkServerCurrentConnection
@@ -74,13 +74,13 @@ PharoLinkServerConnection >> handleError: aDictionary [
 		dictionary: aDictionary;
 		emit.
 	aDictionary
-		at: #action
+		at: 'action'
 		ifPresent: [ :anotherDictionary |
 			anotherDictionary
-				at: #action
+				at: 'action'
 				ifPresent: [ :action |
-					action = #DROP_QUEUE ifTrue:
-						[ (syncRegistry at: (aDictionary at: #__sync)) signal ]
+					action = 'DROP_QUEUE' ifTrue:
+						[ (syncRegistry at: (aDictionary at: '__sync')) signal ]
 					ifFalse:
 						[ self error: 'Unknown action' ] ]
 				ifAbsent: [ self error: 'Expected an action command' ] ]
@@ -95,7 +95,7 @@ PharoLinkServerConnection >> handleIsAlive: aDictionary [
 	| response |
 
 	StringSignal emit: '#IS_ALIVE'.
-	response := { #type -> #IS_ALIVE } asDictionary.
+	response := { 'type' -> 'IS_ALIVE' } asDictionary.
 	self sendResponse: response to: aDictionary.
 ]
 
@@ -132,17 +132,17 @@ PharoLinkServerConnection >> handleNextRequestSafely [
 PharoLinkServerConnection >> handleRequest: aDictionary [
 	| type syncId registryEntry |
 
-	type := aDictionary at: #type.
+	type := aDictionary at: 'type'.
 	type = 'ENQUEUE' ifTrue: [ ^ self handlEnqueue: aDictionary ].
 	type = 'IS_ALIVE' ifTrue: [ ^ self handleIsAlive: aDictionary ].	"ERR should possibly be handled as a general sync message"
 	type = 'ERR' ifTrue: [ ^ self handleError: aDictionary ].	"The message is expected to be a sync message"
 	aDictionary
-		at: #__sync
+		at: '__sync'
 		ifPresent: [ :id | syncId := id ]
 		ifAbsent: [ self error: 'Unknown request type: ' , type printString ].
 
 	registryEntry := syncRegistry at: syncId.
-	registryEntry result: (self deserialize: (aDictionary at: #value)).
+	registryEntry result: (self deserialize: (aDictionary at: 'value')).
 	registryEntry signal
 ]
 
@@ -279,9 +279,9 @@ PharoLinkServerConnection >> sendAsyncMessage: msgDictionary [
 
 { #category : #private }
 PharoLinkServerConnection >> sendResponse: responseDictionary to: msgDictionary [
-	((responseDictionary at: #type) sameContentAs: (msgDictionary at: #type))
+	((responseDictionary at: 'type') sameContentAs: (msgDictionary at: 'type'))
 		ifFalse: [ self error: 'Invalid response' ].
-	responseDictionary at: #__sync put: (msgDictionary at: #__sync).
+	responseDictionary at: '__sync' put: (msgDictionary at: '__sync').
 	stream nextPut: responseDictionary
 ]
 
@@ -290,7 +290,7 @@ PharoLinkServerConnection >> sendSyncMessage: msgDictionary [
 	| syncId registryEntry |
 
 	syncId := UUID new base64Encoded.
-	msgDictionary at: #'__sync' put: syncId.
+	msgDictionary at: '__sync' put: syncId.
 	registryEntry := PharoServerSyncRegistryEntry id: syncId.
 	syncRegistry at: syncId put: registryEntry.
 	stream nextPut: msgDictionary.

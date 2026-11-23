@@ -20,5 +20,5 @@ LanguageLinkErrorAnswer >> handlingAction: anObject [
 { #category : #encoding }
 LanguageLinkErrorAnswer >> privateEncode: dict [
 	super privateEncode: dict.
-	dict at: #action put: handlingAction encodeAsDictionary
+	dict at: 'action' put: handlingAction encodeAsDictionary
 ]

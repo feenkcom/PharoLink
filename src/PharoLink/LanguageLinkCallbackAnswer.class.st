@@ -10,7 +10,7 @@ Class {
 { #category : #encoding }
 LanguageLinkCallbackAnswer >> privateEncode: dict [
 	super privateEncode: dict.
-	dict at: #value put: value
+	dict at: 'value' put: value
 ]
 
 { #category : #accessing }

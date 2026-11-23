@@ -14,7 +14,7 @@ LanguageLinkSyncMessage class >> answerClass [
 
 { #category : #accessing }
 LanguageLinkSyncMessage class >> type [
-	^ #SYNC
+	^ 'SYNC'
 ]
 
 { #category : #accessing }
@@ -41,7 +41,7 @@ LanguageLinkSyncMessage >> isSync [
 { #category : #writing }
 LanguageLinkSyncMessage >> privateEncode: aDict [
 	super privateEncode: aDict.
-	aDict at: #__sync put: self syncId
+	aDict at: '__sync' put: self syncId
 ]
 
 { #category : #writing }

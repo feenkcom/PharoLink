@@ -8,14 +8,14 @@ Class {
 LanguageLinkRAnswer >> encode [
 	| dict |
 	dict := Dictionary new.
-	dict at: #type put: self type. 
+	dict at: 'type' put: self type. 
 	self privateEncode: dict.
 	^ dict
 ]
 
 { #category : #encoding }
 LanguageLinkRAnswer >> privateEncode: dict [
-	dict at: #__sync put: self syncId
+	dict at: '__sync' put: self syncId
 ]
 
 { #category : #writing }

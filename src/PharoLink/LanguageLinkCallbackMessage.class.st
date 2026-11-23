@@ -16,7 +16,7 @@ LanguageLinkCallbackMessage class >> answerClass [
 
 { #category : #accessing }
 LanguageLinkCallbackMessage class >> type [
-	^ #CALLBACK
+	^ 'CALLBACK'
 ]
 
 { #category : #accessing }
@@ -32,9 +32,9 @@ LanguageLinkCallbackMessage >> observerId [
 { #category : #'as yet unclassified' }
 LanguageLinkCallbackMessage >> privateDecode: dict [
 	super privateDecode: dict.
-	commandId := dict at: #commandId.
-	observerId := dict at: #observerId.
-	value := dict at: #value
+	commandId := dict at: 'commandId'.
+	observerId := dict at: 'observerId'.
+	value := dict at: 'value'
 ]
 
 { #category : #accessing }

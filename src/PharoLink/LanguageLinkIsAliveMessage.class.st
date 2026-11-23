@@ -6,5 +6,5 @@ Class {
 
 { #category : #accessing }
 LanguageLinkIsAliveMessage class >> type [
-	^ #IS_ALIVE
+	^ 'IS_ALIVE'
 ]

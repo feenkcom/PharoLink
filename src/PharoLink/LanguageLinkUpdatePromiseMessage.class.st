@@ -10,14 +10,14 @@ Class {
 
 { #category : #accessing }
 LanguageLinkUpdatePromiseMessage class >> type [
-	^ #EVAL
+	^ 'EVAL'
 ]
 
 { #category : #'as yet unclassified' }
 LanguageLinkUpdatePromiseMessage >> privateDecode: dict [
 	super privateDecode: dict.
-	promiseId := dict at: #id.
-	value := dict at: #value
+	promiseId := dict at: 'id'.
+	value := dict at: 'value'
 ]
 
 { #category : #accessing }

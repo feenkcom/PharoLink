@@ -17,11 +17,11 @@ LanguageLinkMessageTest >> testDecodeAnswer [
 	| msg dict ans |
 	msg := self stubMessage.
 	dict := {
-		(#type -> #STUB).
-		(#ivar1 -> #foo).
-		(#ivar2f -> 3).
-		(#ivar2r -> #(#zork)).
-		(#__sync -> msg syncId)} asDictionary.
+		('type' -> 'STUB').
+		('ivar1' -> #foo).
+		('ivar2f' -> 3).
+		('ivar2r' -> #(#zork)).
+		('__sync' -> msg syncId)} asDictionary.
 	ans := msg createAnswer decode: dict.
 	self assert: ans ivar1 equals: #foo.
 	self assert: ans ivar2 equals: #(3 #zork).
@@ -30,7 +30,7 @@ LanguageLinkMessageTest >> testDecodeAnswer [
 { #category : #tests }
 LanguageLinkMessageTest >> testDecodeBaseMessage [
 	self 
-		assert: (LanguageLinkSyncMessage new createAnswer decode: { #type -> #MSG } asDictionary) class
+		assert: (LanguageLinkSyncMessage new createAnswer decode: { 'type' -> 'MSG' } asDictionary) class
 		equals: LanguageLinkAnswer
 ]
 
@@ -38,7 +38,7 @@ LanguageLinkMessageTest >> testDecodeBaseMessage [
 LanguageLinkMessageTest >> testEncodeBaseMessage [
 	self 
 		assert: LanguageLinkMessage new encode 
-		equals: { #type -> #MSG } asDictionary
+		equals: { 'type' -> 'MSG' } asDictionary
 ]
 
 { #category : #tests }
@@ -46,11 +46,11 @@ LanguageLinkMessageTest >> testEncodeMessage [
 	| msg dict |
 	msg := self stubMessage.
 	dict := {
-		(#type -> #STUB).
-		(#ivar1 -> #foo).
-		(#ivar2f -> 3).
-		(#ivar2r -> #(#bar)).
-		(#__sync -> msg syncId)} asDictionary.
+		('type' -> 'STUB').
+		('ivar1' -> #foo).
+		('ivar2f' -> 3).
+		('ivar2r' -> #(#bar)).
+		('__sync' -> msg syncId)} asDictionary.
 	self assert: msg encode equals: dict
 ]
 
