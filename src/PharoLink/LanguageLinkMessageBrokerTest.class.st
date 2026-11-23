@@ -156,8 +156,8 @@ LanguageLinkMessageBrokerTest >> testErrorOnCallback [
 	self assertCommunicationError: [ 
 			self 
 				sendMessageToBroker: { 
-					#type -> LanguageLinkRSyncMessage type.
-					#__sync -> 'foobar' } asDictionary
+					'type' -> LanguageLinkRSyncMessage type.
+					'__sync' -> 'foobar' } asDictionary
 				answerBlock: [  ] ].
 	self deny: flag
 ]
@@ -172,9 +172,9 @@ LanguageLinkMessageBrokerTest >> testEvalAnswer [
 		self assert: msg promiseId equals: '4fcb36d'.
 		flag := true ].
 	self sendMessageToBroker: { 
-				#type -> LanguageLinkUpdatePromiseMessage type.
-				#id -> '4fcb36d'.
-				#value -> 'foobar' } asDictionary.
+				'type' -> LanguageLinkUpdatePromiseMessage type.
+				'id' -> '4fcb36d'.
+				'value' -> 'foobar' } asDictionary.
 	self assert: flag
 ]
 
@@ -185,10 +185,10 @@ LanguageLinkMessageBrokerTest >> testIsAliveMessage [
 	self setHandler: [ :assoc |
 		self assert: assoc key equals: LanguageLinkIsAliveMessage type.
 		self assert: assoc value associations size equals: 2.
-		self assert: (assoc value at: #type) equals: LanguageLinkIsAliveMessage type.
-		self assert: (assoc value at: #__sync) equals: msg syncId.
+		self assert: (assoc value at: 'type') equals: LanguageLinkIsAliveMessage type.
+		self assert: (assoc value at: '__sync') equals: msg syncId.
 		flag := true.
-		self answer: { #type -> LanguageLinkIsAliveMessage type. #__sync -> msg syncId } asDictionary ].
+		self answer: { 'type' -> LanguageLinkIsAliveMessage type. '__sync' -> msg syncId } asDictionary ].
 	msg := LanguageLinkIsAliveMessage new.
 	broker sendMessage: msg.
 	self assert: flag
@@ -217,15 +217,15 @@ LanguageLinkMessageBrokerTest >> testRMessageWithParams [
 			yourself ].
 	self 
 		sendMessageToBroker: { 
-			#type -> LanguageLinkCallbackMessage type.
-			#commandId -> 10.
-			#observerId -> 'foo'.
-			#value -> 'lalala'.
-			#__sync -> 'zork' } asDictionary
+			'type' -> LanguageLinkCallbackMessage type.
+			'commandId' -> 10.
+			'observerId' -> 'foo'.
+			'value' -> 'lalala'.
+			'__sync' -> 'zork' } asDictionary
 		answerEquals: { 
-			#type -> LanguageLinkCallbackMessage type.
-			#value -> 13.
-			#__sync -> 'zork' } asDictionary.
+			'type' -> LanguageLinkCallbackMessage type.
+			'value' -> 13.
+			'__sync' -> 'zork' } asDictionary.
 	self assert: flag.
 ]
 
@@ -240,11 +240,11 @@ LanguageLinkMessageBrokerTest >> testRSyncMessage [
 		msg createAnswer ].
 	self 
 		sendMessageToBroker: { 
-			#type -> LanguageLinkRSyncMessage type.
-			#__sync -> 'foobar' } asDictionary
+			'type' -> LanguageLinkRSyncMessage type.
+			'__sync' -> 'foobar' } asDictionary
 		answerEquals: { 
-			#type -> LanguageLinkRSyncMessage type.
-			#__sync -> 'foobar' } asDictionary.
+			'type' -> LanguageLinkRSyncMessage type.
+			'__sync' -> 'foobar' } asDictionary.
 	self assert: flag.
 ]
 
@@ -255,10 +255,10 @@ LanguageLinkMessageBrokerTest >> testSyncMessage [
 	self setHandler: [ :assoc |
 		self assert: assoc key equals: LanguageLinkSyncMessage type.
 		self assert: assoc value associations size equals: 2.
-		self assert: (assoc value at: #type) equals: LanguageLinkSyncMessage type.
-		self assert: (assoc value at: #__sync) equals: msg syncId.
+		self assert: (assoc value at: 'type') equals: LanguageLinkSyncMessage type.
+		self assert: (assoc value at: '__sync') equals: msg syncId.
 		flag := true.
-		self answer: { #type -> LanguageLinkSyncMessage type . #__sync -> msg syncId } asDictionary ].
+		self answer: { 'type' -> LanguageLinkSyncMessage type . '__sync' -> msg syncId } asDictionary ].
 	msg := LanguageLinkSyncMessage new.
 	ans := broker sendMessage: msg.
 	self assert: ans message equals: msg.
@@ -272,7 +272,7 @@ LanguageLinkMessageBrokerTest >> testWrongRouteAnswer [
 	self for: LanguageLinkCallbackMessage setCallback: [ :dict |
 		flag := true ].
 	self assertCommunicationError:  [ self sendMessageToBroker: { 
-								#type -> LanguageLinkRSyncMessage type.
-								#__sync -> 'foobar' } asDictionary ].
+								'type' -> LanguageLinkRSyncMessage type.
+								'__sync' -> 'foobar' } asDictionary ].
 	self deny: flag
 ]

@@ -18,7 +18,7 @@ LanguageLinkErrorMessage class >> answerClass [
 
 { #category : #accessing }
 LanguageLinkErrorMessage class >> type [
-	^ #ERR
+	^ 'ERR'
 ]
 
 { #category : #accessing }

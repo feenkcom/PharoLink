@@ -14,8 +14,8 @@ PharoLinkDeserializer class >> deserialize: anObject [
 PharoLinkDeserializer >> buildProxyFor: rawObject [
 	| proxy |
 	proxy :=  PharoLinkProxyObject
-					remoteClass: (rawObject at: #__class__)
-					name: (rawObject at: #__registryid__)
+					remoteClass: (rawObject at: '__class__')
+					name: (rawObject at: '__registryid__')
 					application: self application.
 	self executionHandler registerObject: proxy.
 	^ proxy

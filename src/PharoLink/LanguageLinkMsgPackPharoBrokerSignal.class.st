@@ -21,7 +21,7 @@ LanguageLinkMsgPackPharoBrokerSignal >> gtDetails [
 		{ 'Process' . self processId }.
 		{ 'Type' . self class }.
 		{ 'EventType' . eventType }.
-		{ 'MessageType' . self message at: #type ifAbsent: [ '' ] }.
+		{ 'MessageType' . self message at: 'type' ifAbsent: [ '' ] }.
 	}
 ]
 

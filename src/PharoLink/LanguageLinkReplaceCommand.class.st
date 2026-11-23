@@ -16,7 +16,7 @@ LanguageLinkReplaceCommand >> actionSymbol [
 LanguageLinkReplaceCommand >> encodeAsDictionary [
 	| response |
 	response := super encodeAsDictionary.
-	response at: #command put: newCommand encodeAsDictionary.
+	response at: 'command' put: newCommand encodeAsDictionary.
 	^ response
 ]
 

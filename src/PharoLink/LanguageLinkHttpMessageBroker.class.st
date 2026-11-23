@@ -20,7 +20,7 @@ LanguageLinkHttpMessageBroker class >> serializerClass [
 { #category : #private }
 LanguageLinkHttpMessageBroker >> handleRMessage: dict [
 	| msgClass |
-	msgClass := self resolveMessageFromType: (dict at: #type).
+	msgClass := self resolveMessageFromType: (dict at: 'type').
 	^ self handle: dict reverseMessageClass: msgClass
 ]
 
@@ -69,7 +69,7 @@ LanguageLinkHttpMessageBroker >> primSendMessage: dict [
 	ans := [ client := ZnClient new.
 		client
 				beOneShot;
-				url: self javaScriptUri , '/' , (dict at: #type);
+				url: self javaScriptUri , '/' , (dict at: 'type');
 				entity: (ZnEntity json: (self serializer serialize: dict)).
 		self debugMode ifFalse: [ client logLevel: 0 ].
 		client 

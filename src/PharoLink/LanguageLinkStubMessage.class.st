@@ -15,7 +15,7 @@ LanguageLinkStubMessage class >> answerClass [
 
 { #category : #accessing }
 LanguageLinkStubMessage class >> type [
-	^ #STUB
+	^ 'STUB'
 ]
 
 { #category : #accessing }
@@ -41,7 +41,7 @@ LanguageLinkStubMessage >> ivar2: anObject [
 { #category : #encode }
 LanguageLinkStubMessage >> privateEncode: aDict [
 	super privateEncode: aDict.
-	aDict at: #ivar1 put: ivar1.
-	aDict at: #ivar2f put: ivar2 first.
-	aDict at: #ivar2r put: ivar2 allButFirst.
+	aDict at: 'ivar1' put: ivar1.
+	aDict at: 'ivar2f' put: ivar2 first.
+	aDict at: 'ivar2r' put: ivar2 allButFirst.
 ]

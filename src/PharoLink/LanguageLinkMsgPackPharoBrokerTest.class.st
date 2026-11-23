@@ -91,5 +91,5 @@ LanguageLinkMsgPackPharoBrokerTest >> stopStubServer [
 
 { #category : #private }
 LanguageLinkMsgPackPharoBrokerTest >> stubPrimHandle: msgDict [
-	handlerBlock value: (msgDict at: #type) -> msgDict
+	handlerBlock value: (msgDict at: 'type') -> msgDict
 ]

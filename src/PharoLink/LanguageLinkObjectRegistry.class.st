@@ -45,17 +45,17 @@ LanguageLinkObjectRegistry >> resolve: anId ifAbsent: aBlock [
 LanguageLinkObjectRegistry >> resolveEncodedObject: rawObj [
 
 	self assert: rawObj size = 2.
-	self assert: (rawObj includesKey: #__class__).
+	self assert: (rawObj includesKey: '__class__').
 
 	rawObj
-		at: #__registryid__
+		at: '__registryid__'
 		ifPresent: [ :anId | ^ mutex critical: [ idTable at: anId ] ].
 
 	rawObj
-		at: #__serialized__
+		at: '__serialized__'
 		ifPresent: [ :string | | anObject |
 			anObject := LeJsonV4 uniqueInstance deserialize: string.
-			self assert: anObject class name = (rawObj at: #'__class__').
+			self assert: anObject class name sameContentAs: (rawObj at: '__class__').
 			^ anObject ].
 
 	self error: 'Unknown object representation'.
@@ -64,18 +64,18 @@ LanguageLinkObjectRegistry >> resolveEncodedObject: rawObj [
 { #category : #api }
 LanguageLinkObjectRegistry >> resolveEncodedObject: rawObj ifAbsent: absentBlock [
 	self assert: rawObj size = 2.
-	self assert: (rawObj includesKey: #__class__).
+	self assert: (rawObj includesKey: '__class__').
 
 	rawObj
-		at: #__registryid__
+		at: '__registryid__'
 		ifPresent: [ :anId | ^ mutex critical: [ idTable at: anId ifAbsent: absentBlock ] ].
 
 	rawObj
-		at: #__serialized__
+		at: '__serialized__'
 		ifPresent: [ :string | 
 			| anObject |
 			anObject := LeJsonV4 uniqueInstance deserialize: string readStream.
-			self assert: anObject class name = (rawObj at: #__class__).
+			self assert: anObject class name sameContentAs: (rawObj at: '__class__').
 			^ anObject ].
 
 	self error: 'Unknown object representation'

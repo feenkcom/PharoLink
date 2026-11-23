@@ -14,7 +14,7 @@ LanguageLinkRSyncMessage class >> answerClass [
 
 { #category : #accessing }
 LanguageLinkRSyncMessage class >> type [
-	^ #RSYNC
+	^ 'RSYNC'
 ]
 
 { #category : #accessing }
@@ -35,7 +35,7 @@ LanguageLinkRSyncMessage >> isSync [
 { #category : #'as yet unclassified' }
 LanguageLinkRSyncMessage >> privateDecode: dict [
 	super privateDecode: dict.
-	syncId := dict at: #__sync
+	syncId := dict at: '__sync'
 ]
 
 { #category : #accessing }

@@ -11,5 +11,5 @@ LanguageLinkErrorHandlingAction >> actionSymbol [
 
 { #category : #encoding }
 LanguageLinkErrorHandlingAction >> encodeAsDictionary [
-	^ { #action -> self actionSymbol } asDictionary
+	^ { 'action' -> self actionSymbol } asDictionary
 ]

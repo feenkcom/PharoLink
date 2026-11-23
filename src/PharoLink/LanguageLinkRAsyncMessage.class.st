@@ -6,7 +6,7 @@ Class {
 
 { #category : #accessing }
 LanguageLinkRAsyncMessage class >> type [
-	^ #RASYNC
+	^ 'RASYNC'
 ]
 
 { #category : #testing }

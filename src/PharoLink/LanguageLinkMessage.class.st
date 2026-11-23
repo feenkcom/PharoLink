@@ -13,14 +13,14 @@ LanguageLinkMessage class >> isReverseMessage [
 
 { #category : #accessing }
 LanguageLinkMessage class >> type [
-	^ #MSG
+	^ 'MSG'
 ]
 
 { #category : #encoding }
 LanguageLinkMessage >> encode [
 	| dict |
 	dict := Dictionary new.
-	dict at: #type put: self type. 
+	dict at: 'type' put: self type. 
 	self privateEncode: dict.
 	^ dict
 ]

@@ -75,7 +75,7 @@ LanguageLinkMsgPackPharoBroker >> gtViewBrokerSettingsFor: aView [
 { #category : #private }
 LanguageLinkMsgPackPharoBroker >> handleAnswerMessage: dict [
 	| assoc message semaphore |
-	assoc := syncRegistry at: (dict at: #__sync).
+	assoc := syncRegistry at: (dict at: '__sync').
 	message := assoc key.
 	semaphore := assoc value.
 	syncRegistry at: message syncId put: (message createAnswer decode: dict).
@@ -131,7 +131,7 @@ LanguageLinkMsgPackPharoBroker >> primHandle: dict [
 		message: dict;
 		markAsStartSignal;
 		emit.
-	msgClass := self resolveMessageFromType: (dict at: #type).
+	msgClass := self resolveMessageFromType: (dict at: 'type').
 	msgClass isReverseMessage
 		ifTrue: [ | handler |
 			handler := self handle: dict reverseMessageClass: msgClass.

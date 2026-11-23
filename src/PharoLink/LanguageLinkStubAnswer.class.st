@@ -10,8 +10,8 @@ Class {
 
 { #category : #converting }
 LanguageLinkStubAnswer >> decode: dict [
-	ivar1 := dict at: #ivar1.
-	ivar2 := { dict at: #ivar2f } , (dict at: #ivar2r)
+	ivar1 := dict at: 'ivar1'.
+	ivar2 := { dict at: 'ivar2f' } , (dict at: 'ivar2r')
 ]
 
 { #category : #accessing }

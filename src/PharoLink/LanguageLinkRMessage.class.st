@@ -20,7 +20,7 @@ LanguageLinkRMessage class >> isReverseMessage [
 
 { #category : #accessing }
 LanguageLinkRMessage class >> type [
-	^ #RMSG
+	^ 'RMSG'
 ]
 
 { #category : #'as yet unclassified' }

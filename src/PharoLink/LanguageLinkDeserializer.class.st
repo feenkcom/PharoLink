@@ -34,7 +34,7 @@ LanguageLinkDeserializer >> objectRegistry [
 { #category : #'private protocol' }
 LanguageLinkDeserializer >> privateDeserialize: rawObj [
 	rawObj isCollection ifFalse: [ ^ rawObj ].
-	rawObj isDictionary and: [ (rawObj includesKey: #__class__) 
+	rawObj isDictionary and: [ (rawObj includesKey: '__class__') 
 		ifTrue: [ ^ self reifyProxyFor: rawObj ] ].
 	^ rawObj collect: [ :elem | self privateDeserialize: elem ]
 ]

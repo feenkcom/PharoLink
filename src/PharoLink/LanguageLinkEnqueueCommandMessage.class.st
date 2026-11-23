@@ -61,9 +61,9 @@ LanguageLinkEnqueueCommandMessage >> initialize [
 
 { #category : #adding }
 LanguageLinkEnqueueCommandMessage >> privateEncode: dict [
-	dict at: #commandId put: commandId.
-	dict at: #statements put: statements.
-	dict at: #bindings put: bindings
+	dict at: 'commandId' put: commandId.
+	dict at: 'statements' put: statements.
+	dict at: 'bindings' put: bindings
 ]
 
 { #category : #accessing }
