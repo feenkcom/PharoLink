@@ -25,9 +25,12 @@ PharoLinkTestCaseAnnouncement class >> isAbstract [
 
 { #category : #accessing }
 PharoLinkTestCaseAnnouncement class >> leFromJsonV4Dictionary: aDictionary [
+	"The class name and the selector are identifiers: JSON answers them as Strings"
 
 	^ self new
-		initializeTestCaseClassName: (aDictionary at: #testCaseClass ifAbsent: [])
+		initializeTestCaseClassName: (aDictionary at: #testCaseClass
+				ifPresent: [ :aName | aName ifNotNil: [ aName asSymbol ] ]
+				ifAbsent: [ ])
 			selector: (aDictionary at: #testCaseSelector
 							ifPresent: [ :symbol | symbol asSymbol]
 							ifAbsent: [ ]);
