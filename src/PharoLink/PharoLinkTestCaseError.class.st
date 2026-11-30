@@ -21,8 +21,8 @@ PharoLinkTestCaseError >> asGtExampleResult [
 	"Answer the receiver wrapped in the appropriate GtExampleResultX class."
 
 	^ GtExampleResultErrorValue new exception: (GtRrErrorDetails new
-		errorMessage: exceptionMessageText;
-		trace: exceptionTrace).
+		errorMessage: self exceptionMessageText;
+		trace: self exceptionTrace).
 ]
 
 { #category : #accessing }
