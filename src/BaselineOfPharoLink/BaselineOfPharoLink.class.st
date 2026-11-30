@@ -21,7 +21,7 @@ BaselineOfPharoLink >> baseline: spec [
 						'github://feenkcom/msgpack-smalltalk:main/repository' ];
 			baseline: 'Beacon'
 			with: [ 
-				spec repository: 'github://feenkcom/pharo-beacon:main/src' ].
+				spec repository: 'github://feenkcom/beacon-st:main/src' ].
 		spec package: 'PharoLink' with: [ spec requires: #('GToolkitExternalProcess') ].
 		self 
 			forPharo13AndNewer: [] 
