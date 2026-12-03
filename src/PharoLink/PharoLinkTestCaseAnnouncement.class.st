@@ -10,6 +10,17 @@ Class {
 }
 
 { #category : #accessing }
+PharoLinkTestCaseAnnouncement class >> checkClassNameFor: aName [
+	"Answer the class name of a check with the kind of the name of the class: a Symbol, but a String for a metaclass
+	('Foo class', Metaclass>>#name), as in the check names made in the image (GtRrExamplesTask>>#checkNames, GtExample>>#checkName)"
+
+	^ aName
+		ifNotNil: [ (aName includes: Character space)
+				ifTrue: [ aName asString ]
+				ifFalse: [ aName asSymbol ] ]
+]
+
+{ #category : #accessing }
 PharoLinkTestCaseAnnouncement class >> className: classNameSymbol selector: selectorSymbol [
 
 	^ self new
@@ -25,11 +36,12 @@ PharoLinkTestCaseAnnouncement class >> isAbstract [
 
 { #category : #accessing }
 PharoLinkTestCaseAnnouncement class >> leFromJsonV4Dictionary: aDictionary [
-	"The class name and the selector are identifiers: JSON answers them as Strings"
+	"The class name and the selector are identifiers: JSON answers them as Strings.
+	The class name keeps the kind of the name of the class, see #checkClassNameFor:"
 
 	^ self new
 		initializeTestCaseClassName: (aDictionary at: #testCaseClass
-				ifPresent: [ :aName | aName ifNotNil: [ aName asSymbol ] ]
+				ifPresent: [ :aName | self checkClassNameFor: aName ]
 				ifAbsent: [ ])
 			selector: (aDictionary at: #testCaseSelector
 							ifPresent: [ :symbol | symbol asSymbol]
