@@ -143,15 +143,15 @@ PharoLinkTestCaseAnnouncement >> isEnd [
 { #category : #testing }
 PharoLinkTestCaseAnnouncement >> isGtExample [
 
-	^ ((self class environment at: testCaseClassName asSymbol) lookupSelector: testCaseSelector asSymbol) isGTExampleMethod.
+	^ ((self class environment classOrTraitNamed: testCaseClassName) lookupSelector: testCaseSelector asSymbol) isGTExampleMethod.
 ]
 
 { #category : #testing }
 PharoLinkTestCaseAnnouncement >> isSUnitTestCase [
 	| testClass |
 
-	testClass := self class environment at: testCaseClassName asSymbol.
-	(testClass inheritsFrom: TestCase) ifFalse: [ ^ false ].
+	testClass := self class environment classOrTraitNamed: testCaseClassName.
+	(testClass notNil and: [ testClass inheritsFrom: TestCase ]) ifFalse: [ ^ false ].
 	^ (testCaseSelector beginsWith: 'test') and: [testCaseSelector numArgs isZero].
 ]
 
