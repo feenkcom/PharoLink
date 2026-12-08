@@ -33,7 +33,7 @@ LanguageLinkCommunicationHandler >> isServerReady [
 				self sendMessage:
 					(LanguageLinkIsAliveMessage forApplication: self application).
 				true ]
-			on: LanguageLinkCommunicationError
+			on: LanguageLinkCommunicationError, NetworkError, SocketError
 			do: [ :e | false ].
 		semaphore signal ] forkAt: Processor lowIOPriority.
 	semaphore waitTimeoutMilliseconds: 4000.
