@@ -110,6 +110,17 @@ PharoLinkTestCaseExceptionAnnouncement >> exceptionTrace: aString [
 ]
 
 { #category : #ui }
+PharoLinkTestCaseExceptionAnnouncement >> gtMessageFor: aView [
+	<gtView>
+
+	primaryException ifNil: [ ^ aView empty ].
+	^ aView text
+		title: 'Message';
+		priority: 15;
+		text: [ primaryException exceptionMessageText ]
+]
+
+{ #category : #ui }
 PharoLinkTestCaseExceptionAnnouncement >> gtTraceFor: aView [
 	<gtView>
 
